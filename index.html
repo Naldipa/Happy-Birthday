@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Selamat Ulang Tahun, Cinta!</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --accent: #ff4b95;
+        --accent2: #ffd29f;
+        --text-light: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Poppins", sans-serif;
+        background: radial-gradient(circle at bottom right, #081021, var(--bg));
+        overflow-x: hidden;
+        color: var(--text-light);
+      }
+
+      header {
+        text-align: center;
+        padding: 40px 20px 20px;
+      }
+      header h1 {
+        font-size: 2.2em;
+        margin-bottom: 0.2em;
+        color: var(--accent);
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        padding: 0 20px 80px;
+        position: relative;
+      }
+
+      .gallery {
+        position: relative;
+        width: 90%;
+        max-width: 820px;
+        height: 460px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .media {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+        background: rgba(0, 0, 0, 0.85);
+      }
+
+      .media.active {
+        opacity: 1;
+        z-index: 2;
+      }
+
+      .media img,
+      .media video {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.7);
+      }
+
+      .controlsRow {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .message {
+        font-size: 1.05rem;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 1.2rem 1.6rem;
+        border-radius: 14px;
+        text-align: center;
+        width: 90%;
+        max-width: 700px;
+        line-height: 1.6;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 0 20px rgba(255, 75, 149, 0.12);
+      }
+
+      button {
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        color: #120417;
+        font-weight: bold;
+        padding: 0.68rem 1.2rem;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 0.98rem;
+        transition: transform 0.2s;
+      }
+      button.ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: inherit;
+      }
+      button:hover {
+        transform: translateY(-3px);
+      }
+
+      /* Floating hearts */
+      .heart {
+        position: fixed;
+        width: 24px;
+        height: 24px;
+        background: var(--accent);
+        transform: rotate(45deg);
+        animation: floatUp 6s linear infinite;
+        opacity: 0.75;
+        pointer-events: none;
+      }
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+      .heart::before {
+        top: -12px;
+        left: 0;
+      }
+      .heart::after {
+        top: 0;
+        left: -12px;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1) rotate(45deg);
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(-110vh) scale(0.6) rotate(45deg);
+          opacity: 0;
+        }
+      }
+
+      /* Fullscreen modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+      .modal.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modalContent {
+        width: 95%;
+        max-width: 1100px;
+        height: 85%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modalMedia img,
+      .modalMedia video {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 12px;
+      }
+      .modalControls {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        display: flex;
+        gap: 8px;
+      }
+      .navBtn {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-light);
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: none;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        font-size: 0.9rem;
+        opacity: 0.85;
+      }
+
+      @media (max-width: 880px) {
+        header h1 {
+          font-size: 1.6rem;
+        }
+        .gallery {
+          height: 360px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Selamat Ulang Tahun, Sayangku 💖</h1>
+      <p>Di klik ya tombol tampilkan pesan nya ya caduuttsssss✨</p>
+    </header>
+
+    <main>
+      <div class="gallery" id="gallery">
+        <div class="media active">
+          <img src="Asset/foto 5.jpg" alt="foto 5" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 4.jpg" alt="foto 4" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 3.jpg" alt="foto 3" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 2.jpg" alt="foto 2" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 1.jpg" alt="foto 1" />
+        </div>
+        <div class="media active">
+          <img src="Asset/6.jpg" alt="foto 6" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 7.jpg" alt="foto 7" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 8.jpg" alt="foto 8" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 9.jpg" alt="foto 9" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 10.jpg" alt="foto 10" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 11.jpg" alt="foto 11" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 12.jpg" alt="foto 12" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 13.jpg" alt="foto 13" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 14.jpg" alt="foto 14" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 15.jpg" alt="foto 15" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 16.jpg" alt="foto 16" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 17.jpg" alt="foto 17" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 18.jpg" alt="foto 18" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 19.jpg" alt="foto 19" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 20.jpg" alt="foto 20" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 21.jpg" alt="foto 21" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto22.jpg" alt="foto 22" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 23.jpg" alt="foto 23" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 24.jpg" alt="foto 24" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 25.jpg" alt="foto 25" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 26.jpg" alt="foto 26" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 27.jpg" alt="foto 27" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 28.jpg" alt="foto 28" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 29.jpg" alt="foto 29" />
+        </div>
+        <div class="media active">
+          <img src="Asset/foto 30.jpg" alt="foto 30" />
+        </div>
+      </div>
+
+      <div class="controlsRow">
+        <button id="revealBtn">Tampilkan Pesan</button>
+        <button id="togglePlay" class="ghost">Jeda/Putar Media</button>
+        <button id="openGallery">Lihat Kenangan (fullscreen)</button>
+      </div>
+
+      <div class="message" id="message">
+        Klik "Tampilkan Pesan" untuk pesan spesial, atau "Lihat Kenangan" untuk
+        membuka slideshow penuh layar.
+      </div>
+    </main>
+
+    <footer>✨ Happy Birthday caduuttsssss ✨</footer>
+
+    <audio id="bgm" loop preload="auto" src="selamat ulang tahun.mp3"></audio>
+
+    <div class="modal" id="modal">
+      <div class="modalContent">
+        <div class="modalControls">
+          <button class="navBtn" id="prevBtn">⟨</button>
+          <button class="navBtn" id="nextBtn">⟩</button>
+          <button class="navBtn" id="closeModal">✕</button>
+        </div>
+        <div class="modalMedia" id="modalMedia"></div>
+      </div>
+    </div>
+
+    <script>
+      const mediaEls = Array.from(document.querySelectorAll(".gallery .media"));
+      let current = 0;
+      const revealBtn = document.getElementById("revealBtn");
+      const messageEl = document.getElementById("message");
+      const bgm = document.getElementById("bgm");
+      const togglePlay = document.getElementById("togglePlay");
+      const openGallery = document.getElementById("openGallery");
+
+      mediaEls.forEach((m) => {
+        if (m.querySelector("video") && m.querySelector("video").dataset.src) {
+          m.querySelector("video").src = m.querySelector("video").dataset.src;
+        }
+      });
+
+      function showMedia(i) {
+        mediaEls.forEach((m, idx) => {
+          m.classList.toggle("active", idx === i);
+          const v = m.querySelector("video");
+          if (v && idx !== i) {
+            v.pause();
+          }
+        });
+        current = i;
+      }
+
+      let autoTimer = setInterval(
+        () => showMedia((current + 1) % mediaEls.length),
+        5000
+      );
+
+      revealBtn.onclick = () => {
+        typeWriter(
+          `Selamat ulang tahun, cintaku 💕\n\nHappy Birthday yang ke-22, pacarku sayang!
+Pacarku tercinta, pacarku termanja, happy birthday anak bayii, happy birthday bocilll🎂💖
+
+Semoga dengan bertambahnya usia kamu, bertambah juga rezekimu. Semoga segala urusan kamu dilancarkan, PKL-nya dimudahkan, dan apa pun yang kamu jalani selalu diberi kemudahan oleh Allah SWT. Doa terbaik selalu aku panjatkan buat kamu, sayang. 🤍
+
+Maaf ya sayang, untuk saat ini aku cuma bisa ngasih kata-kata sederhana ini. Aku belum bisa kasih apa-apa, belum bisa kasih kebahagiaan seperti orang-orang di luar sana. Tapi terima kasih sudah menerima aku apa adanya, dan sudah begitu sabar sama aku. Aku benar-benar salut sama kamu. 🥺.\nAku bahkan nggak tahu lagi harus ngetik apa, karena aku cuma mau bilang… aku bersyukur banget pada Tuhan, karena telah mempertemukan aku dengan kamu. Aku sayang banget sama kamu. 💞`,
+          messageEl
+        );
+        bgm.play().catch(() => {});
+        spawnHearts(12);
+      };
+
+      function typeWriter(text, el, speed = 30) {
+        el.innerHTML = "";
+        let i = 0;
+        const t = setInterval(() => {
+          el.innerHTML += text.charAt(i);
+          i++;
+          if (i >= text.length) clearInterval(t);
+        }, speed);
+      }
+      function spawnHearts(n = 8) {
+        for (let i = 0; i < n; i++) {
+          const h = document.createElement("div");
+          h.className = "heart";
+          h.style.left = 10 + Math.random() * 80 + "vw";
+          h.style.bottom = "-30px";
+          h.style.animationDuration = 4 + Math.random() * 4 + "s";
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 9000);
+        }
+      }
+
+      togglePlay.onclick = () => {
+        const active = mediaEls[current];
+        const v = active.querySelector("video");
+        if (!v) return alert("Media saat ini bukan video.");
+        v.paused ? v.play() : v.pause();
+      };
+
+      const modal = document.getElementById("modal");
+      const modalMedia = document.getElementById("modalMedia");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const closeModal = document.getElementById("closeModal");
+
+      function openModal(i) {
+        modalMedia.innerHTML = "";
+        const m = mediaEls[i];
+        if (!m) return;
+        const v = m.querySelector("video");
+        if (v) {
+          const vv = document.createElement("video");
+          vv.src = v.src;
+          vv.controls = true;
+          vv.autoplay = true;
+          vv.playsInline = true;
+          modalMedia.appendChild(vv);
+        } else {
+          const img = document.createElement("img");
+          img.src = m.querySelector("img").src;
+          modalMedia.appendChild(img);
+        }
+        modal.classList.add("open");
+        clearInterval(autoTimer);
+        current = i;
+      }
+      function closeCurrentModal() {
+        const mv = modalMedia.querySelector("video");
+        if (mv) mv.pause();
+        modal.classList.remove("open");
+        clearInterval(autoTimer);
+        autoTimer = setInterval(
+          () => showMedia((current + 1) % mediaEls.length),
+          5000
+        );
+      }
+
+      openGallery.onclick = () => openModal(current);
+      prevBtn.onclick = () =>
+        openModal((current - 1 + mediaEls.length) % mediaEls.length);
+      nextBtn.onclick = () => openModal((current + 1) % mediaEls.length);
+      closeModal.onclick = closeCurrentModal;
+
+      document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "ArrowRight") nextBtn.click();
+        if (e.key === "ArrowLeft") prevBtn.click();
+        if (e.key === "Escape") closeModal.click();
+      });
+
+      showMedia(0);
+    </script>
+  </body>
+</html>
